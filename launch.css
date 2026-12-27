@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{font:16px system-ui,"Microsoft JhengHei",sans-serif;overflow:hidden}
+#cover{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 40%,#103337 0%,#09151c 64%)}
+section{margin:auto;text-align:center;width:min(100%,26rem);padding:16px 0}
+h1{font:700 clamp(19px,7.5vw,46px)/1.15 system-ui;letter-spacing:-.045em;margin:16px 0 32px;overflow-wrap:anywhere}
+h1 span,output{color:#83efd6}
+#track{overflow:hidden;border-radius:8px;background:#284348;height:6px}
+progress{display:block;width:100%;height:100%;accent-color:#83efd6;border:0;background:transparent}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:#83efd6}
+progress:indeterminate{width:34%;background:#83efd6;animation:scan 1s ease-in-out infinite alternate}
+@keyframes scan{to{transform:translateX(193%)}}
+@media(prefers-reduced-motion:reduce){progress:indeterminate{animation:none}}
+.row{display:flex;gap:8px;justify-content:space-between;margin:14px 0;color:#d0e7e5;font-size:15px}
+output{font-variant-numeric:tabular-nums}
+button{cursor:pointer;background:#83efd6;color:#092629;border:none;border-radius:10px;font:bold 18px system-ui;padding:14px 36px;max-width:100%}
+button:hover{background:#afffea}
+:focus-visible{outline:3px solid #ffd38a;outline-offset:4px}
+footer,a{color:#9fbabd;font-size:13px;text-underline-offset:4px}
+@media(max-height:460px){section{padding:4px 0}section img{display:none}h1{font-size:min(7vw,32px);margin:0 0 16px}.row{margin:10px 0}}
+@media(max-height:220px){footer{display:none}h1{margin:0 0 6px}}
+
+body,#cover{background:#1c3128;color:#f5efe0}h1 span{display:block;font-size:.45em;margin-top:.5em;color:#f5efe0}button{border-radius:3px;background:#f5efe0;color:#1c3128}button:hover{background:#e89b2d}#track:has(progress[value="100"]){height:2px;overflow:hidden}
