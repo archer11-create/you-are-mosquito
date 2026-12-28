@@ -39,7 +39,7 @@ self.onmessage=e=>{
  if(action==='switch'){
   if(old.active?.version===e.data.expected)return reply('reload')
   if(old.pending?.version!==e.data.expected)throw Error('changed')
-  if(old.active?.version!==version||!old.pending)throw Error('stale')
+  if(!old.pending||![old.active?.version,old.pending.version].includes(version))throw Error('stale')
   await validate(old.pending,false)
   await select({active:old.pending,previous:old.active})
   return reply('reload')
@@ -68,7 +68,7 @@ self.onmessage=e=>{
   await select({...old,active:latest,pending:null})
   return reply(latest.version===version?'offline':'newtab',latest.version)
  }
- if(old.active.version!==version)return reply('newtab',old.active.version)
+ if(old.active.version!==version&&latest.version!==version)return reply('newtab',old.active.version)
  await select({...old,pending:latest});reply('update',latest.version)
  }).catch(err=>{console.warn(err);reply('failure')})
  e.waitUntil(queue)
