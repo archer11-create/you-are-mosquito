@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta name="robots" content="noindex,nofollow"><base href="./v/M2-A-R3-f4-label/"><meta name="build" content="M2-A-R3-f4-label">
+<meta charset="utf-8">
+<link rel="preload" href="index.wasm" as="fetch" type="application/wasm" crossorigin="anonymous">
+<link rel="preload" href="index.pck" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.js" as="script">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09151c">
+<title>《你是湊蚊子》免費3D蚊子遊戲</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<style>html,body{margin:0;background:#09151c;color:#effffc}canvas{position:fixed;inset:0;visibility:hidden}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="launch.css">
+</head>
+<body class="title preparing">
+<canvas id="canvas" tabindex="-1" aria-label="蚊子飛行遊戲"></canvas>
+<main id="cover">
+<section>
+
+<h1>你是湊蚊子</h1>
+<div id="track"><progress aria-label="下載遊戲資源" max="100"></progress></div>
+<div class="row"><span role="status" id="status">正在準備遊戲…</span><output aria-live="off"></output></div>
+<button id="challenge" disabled type="button">叮咬開始<small>在五分鐘內，挑戰你的叮咬紀錄</small></button>
+<button id="tutorial" disabled type="button">新手教程<small>學習飛行、吸血與閃避</small></button>
+<button id="reload" hidden type="button" onclick="location.reload()">重新載入</button>
+</section>
+<footer><a href="licenses.txt" target="_blank" rel="noopener">軟體授權</a> · <a href="OFL.txt" target="_blank" rel="noopener">字型授權</a></footer>
+</main>
+<dialog id="early">
+<form method="dialog">
+<h2>設定與操作指南</h2>
+<p>電腦　WASD 飛行，Space／X 升降，滑鼠轉向。按住左鍵停靠或吸血，放開離開。右鍵閃避，續按加速。H 開指南，Esc 暫停。</p>
+<p>觸控　左側推動飛行，右側滑動轉鏡。點皮膚或情境鍵吸血，再點離開。拖動升降條控制高度。</p>
+<p>目標鎖定　按一下，鏡頭轉向人類，之後由你自由控制。電腦使用中鍵。</p>
+<label>高速動態模糊 <select id="earlyBlur"><option value="">沿用已存設定</option><option value="on">開</option><option value="off">關</option></select></label>
+<p id="earlyNote">其餘操控設定於場景就緒後開放。</p>
+<button>返回</button>
+</form></dialog>
+<script>window.launchConfig={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":315752,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};window.engineUrl="index.js"</script>
+<script src="client.js"></script><script src="touch.js"></script><script src="launch.js" onerror="document.querySelector('#status').textContent='無法載入啟動程式，請重新整理。';const b=document.getElementById('reload');b.hidden=false;b.textContent='重新載入';b.onclick=()=>location.reload()"></script>
+</body></html>
+

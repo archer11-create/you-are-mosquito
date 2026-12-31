@@ -9,7 +9,7 @@ async function check(r,h){
  if(Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('')!==h)throw Error('digest')
  return r
 }
-async function validate(v,repair){
+async function validate(v,repair,sources=[]){
  const files='index.html launch.css launch.js index.js index.wasm index.pck index.audio.position.worklet.js index.audio.worklet.js licenses.txt OFL.txt mark.svg client.js touch.js'.split(' ')
  if(!v||v.version==='meta'||!/^[\w-]+$/.test(v.version)||Object.keys(v.hashes).length!==files.length||files.some(f=>!/^[a-f0-9]{64}$/.test(v.hashes[f])))throw Error('manifest')
  const c=await caches.open(prefix+v.version)
@@ -18,7 +18,17 @@ async function validate(v,repair){
   const u=url(v.version,file)
   try{await check(await c.match(u),h)}catch(e){
    if(!repair)throw e
-   await c.put(u,await check(await fetch(u,{cache:'no-cache'}),h))
+   // All source manifests came from this worker scope. Verify the actual bytes.
+   let copy
+   for(const src of sources){
+    if(!src || src.version===v.version || src.hashes[file]!==h)continue
+    try{
+     const prior=await caches.open(prefix+src.version)
+     copy=await check(await prior.match(url(src.version,file)),h)
+     break
+    }catch{}
+   }
+   await c.put(u,copy||await check(await fetch(u,{cache:'default'}),h))
   }
  }
  return c
@@ -63,7 +73,7 @@ self.onmessage=e=>{
    return
   }
  }
- await validate(latest,true)
+ await validate(latest,true,[old.active,old.previous,old.pending])
  if(!old.active||latest.version===old.active.version){
   await select({...old,active:latest,pending:null})
   return reply(latest.version===version?'offline':'newtab',latest.version)
@@ -77,7 +87,7 @@ self.onfetch=e=>{
  const u=new URL(e.request.url)
  if(e.request.method!=='GET'||!u.href.startsWith(scope))return
  const name=u.pathname.slice(new URL(scope).pathname.length)
- if(!name||name==='index.html'){
+ if(!name||name==='index.html'||name==='start.html'){
  e.respondWith((async()=>{
   try{
    const old=await current()
